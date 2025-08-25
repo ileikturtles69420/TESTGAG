@@ -1,0 +1,121 @@
+-- SpeedHubV2 UI Script (Popup + Loading Screen + Final Script Execution)
+-- Made by ChatGPT (custom template)
+
+-- Services
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Clear old GUIs
+if playerGui:FindFirstChild("SpeedHubUI") then
+    playerGui.SpeedHubUI:Destroy()
+end
+
+-- Main UI ScreenGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "SpeedHubUI"
+ScreenGui.Parent = playerGui
+
+-------------------------
+-- FIRST POPUP (Delta Settings Warning)
+-------------------------
+local PopupFrame = Instance.new("Frame")
+PopupFrame.Size = UDim2.new(0, 350, 0, 200)
+PopupFrame.Position = UDim2.new(0.5, -175, 0.5, -100)
+PopupFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+PopupFrame.BorderSizePixel = 0
+PopupFrame.Parent = ScreenGui
+
+local PopupTitle = Instance.new("TextLabel")
+PopupTitle.Size = UDim2.new(1, 0, 0, 40)
+PopupTitle.BackgroundTransparency = 1
+PopupTitle.Text = "⚠ Turn off all the following Delta settings, or the script will fail. ⚠"
+PopupTitle.TextColor3 = Color3.fromRGB(255, 50, 50)
+PopupTitle.Font = Enum.Font.SourceSansBold
+PopupTitle.TextSize = 18
+PopupTitle.Parent = PopupFrame
+
+local PopupText = Instance.new("TextLabel")
+PopupText.Size = UDim2.new(1, -20, 0, 100)
+PopupText.Position = UDim2.new(0, 10, 0, 40)
+PopupText.BackgroundTransparency = 1
+PopupText.TextXAlignment = Enum.TextXAlignment.Left
+PopupText.TextYAlignment = Enum.TextYAlignment.Top
+PopupText.Text = "1. Disable Anti-AFK\n2. Disable Verify Teleport\n3. Disable Anti-Scam\n\nAfter disabling, press OK to continue."
+PopupText.TextColor3 = Color3.fromRGB(255, 255, 255)
+PopupText.Font = Enum.Font.SourceSans
+PopupText.TextSize = 16
+PopupText.Parent = PopupFrame
+
+local OkButton = Instance.new("TextButton")
+OkButton.Size = UDim2.new(0, 100, 0, 35)
+OkButton.Position = UDim2.new(0.5, -50, 1, -45)
+OkButton.BackgroundColor3 = Color3.fromRGB(0, 200, 100)
+OkButton.Text = "Okay"
+OkButton.Font = Enum.Font.SourceSansBold
+OkButton.TextSize = 18
+OkButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+OkButton.Parent = PopupFrame
+
+-------------------------
+-- LOADING SCREEN
+-------------------------
+local LoadingFrame = Instance.new("Frame")
+LoadingFrame.Size = UDim2.new(0, 300, 0, 120)
+LoadingFrame.Position = UDim2.new(0.5, -150, 0.5, -60)
+LoadingFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+LoadingFrame.BorderSizePixel = 0
+LoadingFrame.Visible = false
+LoadingFrame.Parent = ScreenGui
+
+local LoadingText = Instance.new("TextLabel")
+LoadingText.Size = UDim2.new(1, 0, 0, 40)
+LoadingText.BackgroundTransparency = 1
+LoadingText.Text = "Loading GAG Script"
+LoadingText.TextColor3 = Color3.fromRGB(255, 255, 255)
+LoadingText.Font = Enum.Font.SourceSansBold
+LoadingText.TextSize = 18
+LoadingText.Parent = LoadingFrame
+
+local ProgressBG = Instance.new("Frame")
+ProgressBG.Size = UDim2.new(1, -20, 0, 15)
+ProgressBG.Position = UDim2.new(0, 10, 0.5, 0)
+ProgressBG.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+ProgressBG.BorderSizePixel = 0
+ProgressBG.Parent = LoadingFrame
+
+local ProgressBar = Instance.new("Frame")
+ProgressBar.Size = UDim2.new(0, 0, 0, 15)
+ProgressBar.Position = ProgressBG.Position
+ProgressBar.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
+ProgressBar.BorderSizePixel = 0
+ProgressBar.Parent = LoadingFrame
+
+local PercentText = Instance.new("TextLabel")
+PercentText.Size = UDim2.new(1, 0, 0, 30)
+PercentText.Position = UDim2.new(0, 0, 0.8, 0)
+PercentText.BackgroundTransparency = 1
+PercentText.Text = "0%"
+PercentText.TextColor3 = Color3.fromRGB(255, 255, 255)
+PercentText.Font = Enum.Font.SourceSans
+PercentText.TextSize = 16
+PercentText.Parent = LoadingFrame
+
+-------------------------
+-- SCRIPT LOGIC
+-------------------------
+OkButton.MouseButton1Click:Connect(function()
+    PopupFrame.Visible = false
+    LoadingFrame.Visible = true
+
+    for i = 1, 100 do
+        ProgressBar.Size = UDim2.new(i/100, 0, 0, 15)
+        PercentText.Text = i .. "%"
+        wait(0.05) -- 5 seconds total
+    end
+
+    LoadingFrame.Visible = false
+
+    -- ✅ Run your final script here
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/veryimportantrr/x/refs/heads/main/gag_visual.lua", true))("discord.gg/csxu2nCkw9")
+end)
